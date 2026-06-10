@@ -31,7 +31,14 @@ except ImportError:
 
 from .whitelist import WHITELIST
 
-module_to_models = models.MetaModel.module_to_models
+# Odoo 19.0 renamed module_to_models to _module_to_models__ (Python
+# name mangling). Keep both code paths so this helper works on
+# Odoo 18.0 / 19.0 with the same source.
+module_to_models = getattr(
+    models.MetaModel,
+    "module_to_models",
+    getattr(models.MetaModel, "_module_to_models__", {}),
+)
 _logger = logging.getLogger(__name__)
 
 
