@@ -162,10 +162,14 @@ class FakeModelLoader(object):
                 module_to_models[self._module_name].append(model)
 
         with mock.patch.object(self.env.cr, "commit"):
-            model_names = self.env.registry.load(
-                self.env.cr, FakePackage(self._module_name)
-            )
-            self.env.registry.setup_models(self.env.cr)
+            if hasattr(self.env.registry, "_setup_models__"):  # Odoo 19 and later
+                model_names = self.env.registry.load(FakePackage(self._module_name))
+                self.env.registry._setup_models__(self.env.cr)
+            else:
+                model_names = self.env.registry.load(
+                    self.env.cr, FakePackage(self._module_name)
+                )
+                self.env.registry.setup_models(self.env.cr)
             self.env.registry.init_models(
                 self.env.cr, model_names, {"module": self._module_name}
             )
