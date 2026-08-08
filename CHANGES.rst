@@ -1,9 +1,12 @@
 Changes
 ~~~~~~~
 
-.. Future (?)
-.. ----------
-.. - ...
+Future (?)
+----------
+
+- [FIX] FakeModelLoader: baseline the loaded models in Odoo 18's ``attrs_before``
+  snapshot, so ``check_attrs`` stops reporting them as registry pollution when
+  the registry is restored in ``tearDownClass`` rather than ``tearDown``
 
 2.1.1
 -----
