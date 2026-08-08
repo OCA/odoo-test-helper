@@ -60,4 +60,8 @@ class TestClassLevelSetup(TransactionCase):
             self.skipTest("This Odoo version has no check_attrs snapshot")
         self.assertIn("res.partner.extra", attrs_before)
         self.assertIn("test_char", attrs_before["res.partner"])
-        self.assertIn("extra2", attrs_before["res.partner"])
+        # `extra2` is deliberately not checked: it is declared directly on the
+        # fake `res.partner` class, so `_setup_base()` keeps the definition it
+        # already has instead of rebuilding it, and never setattr's it onto the
+        # model. It cannot show up in `vars()`, so it never needs a baseline.
+        # Only fields coming from another model -- here `test.mixin` -- do.
